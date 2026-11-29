@@ -12,7 +12,6 @@
   <meta property="og:description" content="Local pickup today. Buy a qualifying phone $199+ and get a free basic case + screen protector while supplies last.">
   <meta property="og:url" content="https://megawirelessusa.com/phones/">
   <meta property="og:type" content="website">
-  <script src="/assets/analytics.js"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -83,7 +82,7 @@
 
   <div class="mobile-cta"><a class="btn secondary track-call" href="tel:+16156785849">Call Now</a><a class="btn primary track-directions" href="https://www.google.com/maps/search/?api=1&query=4717+Nolensville+Pike+Nashville+TN+37211">Directions</a></div>
 
-  <footer><div class="wrap legal"><span>© 2026 Mega Wireless. Offer applies to qualifying in-stock phones $199+. Basic case and screen protector only, while supplies last. Product availability and prices may change.</span><a href="/privacy.html">Privacy</a></div></footer>
+  <footer><div class="wrap legal"><span>© 2026 Mega Wireless. Offer applies to qualifying in-stock phones $199+. Basic case and screen protector only, while supplies last. Product availability and prices may change.</span><a href="/privacy.html">Privacy</a></div><nav class="mw-legal" aria-label="Legal"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="/returns.html">Returns &amp; warranty</a><a href="/cookies.html">Cookie policy</a><a href="/sms-terms.html">SMS terms</a><a href="/data-request.html">Your data</a><a href="/unsubscribe.html">Unsubscribe</a><button type="button" data-consent-open>Cookie settings</button><span>Mega Wireless · 4717 B Nolensville Pike, Suite B, Nashville, TN 37211 · <a href="tel:+16156785849">(615) 678-5849</a> · <a href="mailto:megawireless4717@gmail.com">megawireless4717@gmail.com</a></span></nav></footer>
 
   <script>
     function track(name,params){if(typeof gtag==='function')gtag('event',name,Object.assign({event_category:'retail_landing_page'},params||{}));}
@@ -94,5 +93,5 @@
       grid.innerHTML=phones.map(p=>{const name=String(p.name||'Phone').replace(/[<>&"]/g,'');const specs=String(p.specs||'').replace(/[<>&"]/g,'');const price=String(p.price||'Call for price').replace(/[<>&"]/g,'');const availability=String(p.availability||'Call to confirm availability').replace(/[<>&"]/g,'');const image=String(p.image||'').replace(/["<>]/g,'');return `<article class="card phone-card"><div class="phone-img">${image?`<img loading="lazy" src="${image}" alt="${name}">`:''}</div><h3>${name}</h3><div class="specs">${specs}</div><div class="price">${price}</div><div class="stock">${availability}</div><a class="btn secondary reserve track-call" href="tel:+16156785849" onclick="track('phone_interest',{phone_name:'${name}'})">Call to Reserve</a></article>`}).join('');
     }).catch(()=>{document.getElementById('phoneGrid').innerHTML='<div class="empty">Call 615-678-5849 for current phone availability.</div>'});
   </script>
-</body>
+<script src="/consent.js" defer></script></body>
 </html>
