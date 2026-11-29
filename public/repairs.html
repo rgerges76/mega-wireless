@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mega Wireless Repairs</title>
+<style>
+:root{--bg:#020715;--panel:#07152e;--panel2:#0a1d40;--line:#1a3e75;--blue:#167aff;--gold:#ffbd35;--text:#f8fbff;--muted:#9eafcc;--danger:#ff5570;--ok:#2bd49a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}.hidden{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.top h1{font-size:22px;margin:0 12px 0 0}.top .sp{flex:1}
+.tabs{display:flex;gap:6px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700}.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue)}
+.btn{border:0;padding:11px 14px;border-radius:9px;background:var(--blue);color:#fff;font-weight:900;cursor:pointer;min-height:44px}.btn.gray{background:#182a48}.btn.gold{background:var(--gold);color:#1b1200}.btn.green{background:#118a5f}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chk button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{background:linear-gradient(180deg,var(--panel2),#061025);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:17px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid .wide{grid-column:1/-1}
+label.f{display:grid;gap:6px;font-size:13px;color:var(--muted);font-weight:700}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #3b5f96;background:#030a18;color:#fff}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.chk .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid #16335d;padding:7px 0}
+.chk .row span{font-weight:700}.chk .row small{display:block;color:var(--muted);font-weight:400}
+.seg{display:flex;gap:4px}.seg button{border:1px solid #31588e;background:#061127;color:#cfe2ff;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;min-width:58px;min-height:40px}
+.seg button[aria-pressed=true][data-v=ok]{background:#0f5b40;border-color:var(--ok);color:#fff}
+.seg button[aria-pressed=true][data-v=issue]{background:#6b1b2c;border-color:var(--danger);color:#fff}
+.seg button[aria-pressed=true][data-v=na]{background:#33415c;border-color:#8da2c8;color:#fff}
+.row.missing span{color:var(--gold)}
+.terms{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:#dbe6ff}.terms input{width:22px;height:22px;margin-top:2px}
+.status{min-height:22px;color:var(--gold);font-weight:800;margin:8px 0}
+.tickets{display:grid;gap:10px}
+.t{display:grid;grid-template-columns:90px minmax(0,1.4fr) minmax(0,1fr) 170px auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.t .num{font-size:20px;font-weight:900;color:var(--gold)}.t .meta{font-size:12px;color:var(--muted)}.t .acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #31588e}
+.pill.ready{background:#0f5b40;border-color:var(--ok)}.pill.waiting_parts{background:#5a3d00;border-color:var(--gold)}.pill.completed,.pill.cancelled{opacity:.6}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.filters input{max-width:280px}.filters select{max-width:200px}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:100}.modal.open{display:flex}
+.card{width:min(470px,94vw);background:#08172f;border:1px solid #2b558f;border-radius:18px;padding:22px}.card h2{margin-top:0}.card input{margin-bottom:10px}
+.demo{background:#5a3d00;border:1px solid var(--gold);color:#ffe6ad;border-radius:10px;padding:8px 12px;font-weight:700}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.chk{grid-template-columns:1fr}.t{grid-template-columns:70px minmax(0,1fr);}.t .acts{grid-column:1/-1;justify-content:flex-start}}
+#ticketPrint{display:none}
+@media print{@page{size:80mm auto;margin:0}body *{visibility:hidden!important}#ticketPrint,#ticketPrint *{visibility:visible!important}#ticketPrint{display:block!important;position:absolute;left:0;top:0;width:72mm;background:#fff!important;color:#000!important;padding:4mm;font-family:Arial;font-size:11px}
+#ticketPrint .center{text-align:center}#ticketPrint .rrow{display:flex;justify-content:space-between;gap:8px}#ticketPrint hr{border:0;border-top:1px dashed #000}#ticketPrint .big{font-size:20px;font-weight:900}#ticketPrint .cut{page-break-after:always;margin-bottom:6mm}#ticketPrint ul{margin:2px 0;padding-left:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Repairs</h1>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabNew" aria-selected="true" aria-controls="viewNew">New intake</button>
+      <button class="tab" role="tab" id="tabList" aria-selected="false" aria-controls="viewList">Tickets</button>
+    </div>
+    <span class="sp"></span>
+    <span id="demoBadge" class="demo hidden">DEMO MODE: nothing is saved</span>
+    <a class="btn gray" href="/pos.html">POS</a>
+    <button class="btn gray" id="signOutBtn">Sign out</button>
+  </div>
+
+  <!-- NEW INTAKE -->
+  <form id="viewNew" role="tabpanel" aria-labelledby="tabNew" novalidate>
+    <div class="panel">
+      <h2>Customer</h2>
+      <div class="grid">
+        <label class="f">Name<input name="customer_name" required autocomplete="off"></label>
+        <label class="f">Phone<input name="customer_phone" required inputmode="tel" autocomplete="off"></label>
+        <label class="f">Deposit ($)<input name="deposit" type="number" min="0" step="0.01" value="0"></label>
+        <div class="wide terms"><input type="checkbox" id="smsConsent" name="sms_consent"><label for="smsConsent">Customer agrees to receive repair-status texts (optional). Msg &amp; data rates may apply. Reply STOP to opt out.</label></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Device</h2>
+      <div class="grid">
+        <label class="f">Brand and model<input name="device" required placeholder="iPhone 13 Pro, Galaxy S22..." autocomplete="off"></label>
+        <label class="f">IMEI or serial<input name="serial_or_imei" autocomplete="off" placeholder="*#06# to show IMEI"></label>
+        <label class="f">Problem
+          <select name="issue_type" required>
+            <option value="">Choose</option><option>Cracked screen</option><option>Battery</option><option>Charging port</option><option>Water damage</option><option>Camera</option><option>Back glass</option><option>Speaker / microphone</option><option>Won't turn on</option><option>Software</option><option>Other</option>
+          </select></label>
+        <label class="f wide">What the customer says<textarea name="issue_detail" rows="2" placeholder="Dropped yesterday, touch stopped working on the left side"></textarea></label>
+        <label class="f">Estimated price ($)<input name="estimated_price" type="number" min="0" step="0.01"></label>
+        <label class="f">Device turns on?
+          <select name="powers_on" required><option value="">Choose</option><option value="yes">Yes</option><option value="no">No (checks below marked can't test)</option></select></label>
+        <label class="f">Find My / Google lock
+          <select name="find_my"><option value="">Unknown</option><option value="off">Off</option><option value="on">On</option></select></label>
+        <label class="f">Battery health (%)<input name="battery_health" type="number" min="0" max="100" placeholder="e.g. 84"></label>
+        <label class="f wide">Accessories left with the device<input name="accessories_left" placeholder="Case, SIM tray, charger..."></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Device check before intake <span class="meta" style="font-weight:400;color:var(--muted)">Mark every item. OK = works, Issue = damaged or not working, N/A = can't test.</span></h2>
+      <div class="chk" id="checklist"></div>
+      <div class="status" id="checkMsg" role="status"></div>
+      <label class="f" style="margin-top:10px">Condition notes (scratches, dents, missing screws...)<textarea name="condition_notes" rows="2"></textarea></label>
+    </div>
+
+    <div class="panel">
+      <h2>Customer agreement</h2>
+      <div class="terms"><input type="checkbox" id="termsOk" required><label for="termsOk">Customer was told and agrees: the exact price is confirmed before any work. Back up your data; Mega Wireless is not responsible for data loss. We never ask for passwords. Repairs carry a 30-day warranty on parts and labor for the same issue, void if the device is dropped, cracked or liquid damaged. Devices not picked up within 60 days after we say they are ready are considered abandoned.</label></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn gold" type="submit" id="saveBtn">Save and print ticket</button>
+        <button class="btn gray" type="reset">Clear form</button>
+      </div>
+      <div class="status" id="saveMsg" role="status"></div>
+    </div>
+  </form>
+
+  <!-- TICKETS -->
+  <section id="viewList" role="tabpanel" aria-labelledby="tabList" class="hidden">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search name, phone, device, ticket #" aria-label="Search tickets">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="open">Open tickets</option><option value="ready">Ready for pickup</option><option value="all">All (last 200)</option>
+      </select>
+      <button class="btn gray" id="refreshBtn">Refresh</button>
+    </div>
+    <div class="tickets" id="tickets"></div>
+    <div class="status" id="listMsg" role="status"></div>
+  </section>
+</div>
+
+<div id="loginModal" class="modal"><div class="card"><h2>Staff Login</h2>
+  <input id="email" type="email" placeholder="Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="btn" style="width:100%;margin-top:8px" id="loginBtn">Login</button><div id="loginMsg" class="status" role="status"></div></div></div>
+
+<div id="ticketPrint"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(() => {
+  const STORE = { name: 'Mega Wireless', phone: '(615) 678-5849', address: '4717 B Nolensville Pike, Nashville, TN 37211', track: 'megawirelessusa.com/track', review: 'https://g.page/r/CfDfDLKtcJSREBM/review' };
+  const STATUS = { received: 'Received', diagnosing: 'Diagnosing', waiting_parts: 'Waiting for parts', in_progress: 'In repair', ready: 'Ready for pickup', completed: 'Picked up', cancelled: 'Cancelled' };
+  const OPEN = ['received', 'diagnosing', 'waiting_parts', 'in_progress', 'ready'];
+  const CHECKS = [
+    ['screen_glass', 'Screen glass', 'cracks or chips'], ['screen_scratches', 'Screen scratches', 'visible scratches'],
+    ['display', 'Display', 'lines, dead pixels, burn-in'], ['touch', 'Touch', 'whole screen responds'],
+    ['back_glass', 'Back glass', 'cracks'], ['frame', 'Frame / housing', 'dents, bends'],
+    ['front_camera', 'Front camera', 'photo + video'], ['rear_camera', 'Rear camera(s)', 'all lenses, focus'],
+    ['flash', 'Flash / flashlight', ''], ['face_id', 'Face ID / Touch ID', 'sets up and unlocks'],
+    ['earpiece', 'Earpiece speaker', 'call audio'], ['loudspeaker', 'Loudspeaker', 'ringtone, media'],
+    ['microphone', 'Microphone', 'voice memo'], ['charging_port', 'Charging port', 'charges with cable'],
+    ['buttons', 'Buttons', 'power, volume, mute'], ['vibration', 'Vibration', ''],
+    ['wifi_bt', 'Wi-Fi / Bluetooth', ''], ['cellular', 'SIM / cellular signal', ''],
+    ['proximity', 'Proximity sensor', 'screen off during call'], ['water_signs', 'Water damage signs', 'indicator, corrosion'],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => '$' + Number(n || 0).toFixed(2);
+  const digits = (s) => String(s || '').replace(/\D/g, '');
+  const fmtPhone = (s) => { const d = digits(s).slice(-10); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : s; };
+  const ago = (d) => { const h = Math.round((Date.now() - new Date(d)) / 36e5); return h < 1 ? 'just now' : h < 24 ? h + 'h ago' : Math.round(h / 24) + 'd ago'; };
+
+  // ---------- data layer: Supabase, or an in-memory demo with ?demo=1 ----------
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  let db;
+  if (DEMO) {
+    $('demoBadge').classList.remove('hidden');
+    const rows = []; let n = 1040;
+    const code = () => Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
+    db = {
+      session: async () => true, signIn: async () => null, signOut: async () => location.reload(),
+      insert: async (t) => { const r = { ...t, id: crypto.randomUUID(), ticket_number: ++n, tracking_code: code(), status: 'received', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }; rows.unshift(r); return r; },
+      list: async () => rows.slice(),
+      update: async (id, patch) => { const r = rows.find((x) => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString() }); return r; },
+    };
+  } else {
+    const sb = supabase.createClient(MW_CONFIG.SUPABASE_URL, MW_CONFIG.SUPABASE_ANON_KEY);
+    db = {
+      session: async () => !!(await sb.auth.getSession()).data?.session,
+      signIn: async (e, p) => (await sb.auth.signInWithPassword({ email: e, password: p })).error?.message || null,
+      signOut: async () => { await sb.auth.signOut(); location.reload(); },
+      insert: async (t) => {
+        // Link or create the customer record by phone (used later for rewards).
+        const phone = digits(t.customer_phone);
+        let customer_id = null;
+        const found = await sb.from('customers').select('id').eq('phone', phone).maybeSingle();
+        if (found.data) customer_id = found.data.id;
+        else { const made = await sb.from('customers').insert({ full_name: t.customer_name, phone }).select('id').single(); if (!made.error) customer_id = made.data.id; }
+        const { data, error } = await sb.from('repair_tickets').insert({ ...t, customer_id }).select().single();
+        if (error) throw error; return data;
+      },
+      list: async (filter) => {
+        let q = sb.from('repair_tickets').select('*').order('created_at', { ascending: false }).limit(200);
+        if (filter === 'open') q = q.in('status', OPEN); else if (filter === 'ready') q = q.eq('status', 'ready');
+        const { data, error } = await q; if (error) throw error; return data;
+      },
+      update: async (id, patch) => { const { data, error } = await sb.from('repair_tickets').update(patch).eq('id', id).select().single(); if (error) throw error; return data; },
+    };
+  }
+
+  // ---------- login ----------
+  async function start() { if (await db.session()) { $('loginModal').classList.remove('open'); } else $('loginModal').classList.add('open'); }
+  $('loginBtn').onclick = async () => { $('loginMsg').textContent = 'Signing in...'; const err = await db.signIn($('email').value.trim(), $('password').value); if (err) $('loginMsg').textContent = err; else { $('loginModal').classList.remove('open'); $('loginMsg').textContent = ''; } };
+  $('signOutBtn').onclick = () => db.signOut();
+
+  // ---------- tabs ----------
+  function show(which) {
+    const list = which === 'list';
+    $('tabNew').setAttribute('aria-selected', String(!list)); $('tabList').setAttribute('aria-selected', String(list));
+    $('viewNew').classList.toggle('hidden', list); $('viewList').classList.toggle('hidden', !list);
+    if (list) loadList();
+  }
+  $('tabNew').onclick = () => show('new'); $('tabList').onclick = () => show('list');
+
+  // ---------- checklist ----------
+  const check = {};
+  $('checklist').innerHTML = CHECKS.map(([k, label, hint]) => `<div class="row" data-k="${k}"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span>
+    <div class="seg" role="group" aria-label="${label}"><button type="button" data-v="ok" aria-pressed="false">OK</button><button type="button" data-v="issue" aria-pressed="false">Issue</button><button type="button" data-v="na" aria-pressed="false">N/A</button></div></div>`).join('');
+  $('checklist').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    const row = b.closest('.row'); check[row.dataset.k] = b.dataset.v; row.classList.remove('missing');
+    row.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  $('viewNew').querySelector('[name=powers_on]').addEventListener('change', (e) => {
+    if (e.target.value !== 'no') return;
+    // A dead device cannot be tested: mark every untested item N/A, the tech can still mark visible damage.
+    document.querySelectorAll('#checklist .row').forEach((row) => { if (!check[row.dataset.k]) row.querySelector('[data-v=na]').click(); });
+  });
+  $('viewNew').addEventListener('reset', () => { setTimeout(() => { Object.keys(check).forEach((k) => delete check[k]); document.querySelectorAll('#checklist button').forEach((b) => b.setAttribute('aria-pressed', 'false')); $('checkMsg').textContent = ''; }); });
+
+  // ---------- save ----------
+  $('viewNew').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.currentTarget, v = (n) => f.elements[n].value.trim();
+    $('saveMsg').textContent = '';
+    const missing = CHECKS.filter(([k]) => !check[k]);
+    document.querySelectorAll('#checklist .row').forEach((r) => r.classList.toggle('missing', !check[r.dataset.k]));
+    $('checkMsg').textContent = missing.length ? `Mark every check item (${missing.length} left).` : '';
+    if (!$('termsOk').checked) $('saveMsg').textContent = 'Read the agreement to the customer and tick the box.';
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (missing.length) { $('checklist').scrollIntoView({ block: 'center' }); return; }
+    const intake = { ...check, powers_on: v('powers_on'), battery_health: v('battery_health') || null };
+    const ticket = {
+      customer_name: v('customer_name'), customer_phone: digits(v('customer_phone')), sms_consent: $('smsConsent').checked,
+      device: v('device'), serial_or_imei: v('serial_or_imei') || null,
+      issue: v('issue_type') + (v('issue_detail') ? ': ' + v('issue_detail') : ''),
+      estimated_price: v('estimated_price') ? Number(v('estimated_price')) : null, deposit: Number(v('deposit') || 0),
+      find_my_off: v('find_my') === '' ? null : v('find_my') === 'off', accessories_left: v('accessories_left') || null,
+      intake_check: intake, condition_notes: v('condition_notes') || null, terms_accepted_at: new Date().toISOString(),
+    };
+    $('saveBtn').disabled = true; $('saveMsg').textContent = 'Saving...';
+    try {
+      const saved = await db.insert(ticket);
+      $('saveMsg').textContent = `Ticket #${saved.ticket_number} saved. Tracking code ${saved.tracking_code}.`;
+      printTicket(saved);
+      f.reset();
+    } catch (err) { $('saveMsg').textContent = 'Not saved: ' + (err.message || err); }
+    $('saveBtn').disabled = false;
+  });
+
+  // ---------- print (80mm, customer copy + store copy) ----------
+  function printTicket(t) {
+    const c = t.intake_check || {};
+    const issues = CHECKS.filter(([k]) => c[k] === 'issue').map(([, l]) => l);
+    const na = CHECKS.filter(([k]) => c[k] === 'na').map(([, l]) => l);
+    const copy = (who, sign) => `<div class="cut">
+      <div class="center"><b>${STORE.name}</b><br>${STORE.address}<br>${STORE.phone}</div><hr>
+      <div class="center">${who}<br><span class="big">#${t.ticket_number}</span><br>Tracking code: <b>${esc(t.tracking_code)}</b><br>Track: ${STORE.track}</div><hr>
+      <div class="rrow"><span>Date</span><span>${new Date(t.created_at).toLocaleString()}</span></div>
+      <div class="rrow"><span>Customer</span><span>${esc(t.customer_name)}</span></div>
+      <div class="rrow"><span>Phone</span><span>${esc(fmtPhone(t.customer_phone))}</span></div>
+      <div class="rrow"><span>Device</span><span>${esc(t.device)}</span></div>
+      ${t.serial_or_imei ? `<div class="rrow"><span>IMEI/SN</span><span>${esc(t.serial_or_imei)}</span></div>` : ''}
+      <div>Problem: ${esc(t.issue)}</div>
+      ${t.estimated_price != null ? `<div class="rrow"><span>Estimate</span><span>${money(t.estimated_price)}</span></div>` : ''}
+      ${Number(t.deposit) ? `<div class="rrow"><span>Deposit paid</span><span>${money(t.deposit)}</span></div>` : ''}
+      <hr><b>Condition at drop-off</b>
+      <div>Turns on: ${c.powers_on === 'no' ? 'NO' : 'Yes'}${c.battery_health ? ` · Battery ${esc(c.battery_health)}%` : ''}</div>
+      <div>Issues found: ${issues.length ? esc(issues.join(', ')) : 'none'}</div>
+      ${na.length ? `<div>Not testable: ${esc(na.join(', '))}</div>` : ''}
+      ${t.condition_notes ? `<div>Notes: ${esc(t.condition_notes)}</div>` : ''}
+      ${t.accessories_left ? `<div>Left with device: ${esc(t.accessories_left)}</div>` : ''}
+      <hr><div style="font-size:9.5px">Exact price confirmed before any work. Back up your data; we are not responsible for data loss. We never ask for passwords. 30-day warranty on parts and labor for the same issue; void if dropped, cracked or liquid damaged. Devices not picked up within 60 days after we say they are ready are considered abandoned.</div>
+      ${sign ? '<br>Customer signature:<br><br>______________________________' : ''}
+    </div>`;
+    $('ticketPrint').innerHTML = copy('CUSTOMER COPY', false) + copy('STORE COPY', true);
+    window.print();
+  }
+
+  // ---------- ticket list ----------
+  let all = [];
+  async function loadList() {
+    $('listMsg').textContent = 'Loading...';
+    try { all = await db.list($('statusFilter').value); $('listMsg').textContent = ''; render(); }
+    catch (err) { $('listMsg').textContent = 'Could not load tickets: ' + (err.message || err); }
+  }
+  function render() {
+    const q = $('search').value.trim().toLowerCase(), f = $('statusFilter').value;
+    const rows = all.filter((t) => (f === 'all' || (f === 'ready' ? t.status === 'ready' : OPEN.includes(t.status))))
+      .filter((t) => !q || [t.ticket_number, t.customer_name, digits(t.customer_phone), t.device, t.tracking_code].join(' ').toLowerCase().includes(/^[\d\s()+-]+$/.test(q) ? digits(q) : q));
+    $('tickets').innerHTML = rows.length ? rows.map((t) => `<article class="t" data-id="${t.id}">
+      <div class="num">#${t.ticket_number}</div>
+      <div><b>${esc(t.device)}</b><div class="meta">${esc(t.issue)}</div></div>
+      <div>${esc(t.customer_name || '')}<div class="meta">${esc(fmtPhone(t.customer_phone))} · ${ago(t.created_at)}${t.sms_consent ? '' : ' · no texts'}</div></div>
+      <div><span class="pill ${t.status}">${STATUS[t.status]}</span>
+        <select data-act="status" aria-label="Change status of ticket ${t.ticket_number}" style="margin-top:6px">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${k === t.status ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="acts">
+        ${t.status === 'ready' && t.sms_consent ? `<a class="btn green" data-act="textReady" href="${smsReady(t)}">Text: ready</a>` : ''}
+        ${t.status === 'completed' && t.sms_consent && !t.review_requested_at ? `<a class="btn gold" data-act="review" href="${smsReview(t)}">Ask for review</a>` : ''}
+        <button class="btn gray" data-act="print">Reprint</button>
+      </div></article>`).join('') : '<p class="meta">No tickets here.</p>';
+  }
+  const smsReady = (t) => `sms:+1${digits(t.customer_phone).slice(-10)}?body=${encodeURIComponent(`Mega Wireless: your ${t.device} (ticket #${t.ticket_number}) is ready for pickup at 4717 B Nolensville Pike, open 10 AM-8 PM. Reply STOP to opt out.`)}`;
+  const smsReview = (t) => `sms:+1${digits(t.customer_phone).slice(-10)}?body=${encodeURIComponent(`Thanks for choosing Mega Wireless! If we did a good job on your ${t.device}, a quick Google review helps us a lot: ${STORE.review} Reply STOP to opt out.`)}`;
+  $('tickets').addEventListener('change', async (e) => {
+    if (e.target.dataset.act !== 'status') return;
+    const id = e.target.closest('.t').dataset.id;
+    try { const r = await db.update(id, { status: e.target.value }); Object.assign(all.find((x) => x.id === id), r); render(); }
+    catch (err) { $('listMsg').textContent = 'Not updated: ' + (err.message || err); }
+  });
+  $('tickets').addEventListener('click', async (e) => {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const t = all.find((x) => x.id === el.closest('.t').dataset.id);
+    if (el.dataset.act === 'print') printTicket(t);
+    if (el.dataset.act === 'review') { try { Object.assign(t, await db.update(t.id, { review_requested_at: new Date().toISOString() })); setTimeout(render, 500); } catch {} }
+  });
+  $('search').addEventListener('input', render);
+  $('statusFilter').addEventListener('change', loadList);
+  $('refreshBtn').addEventListener('click', loadList);
+
+  start();
+})();
+</script>
+</body>
+</html>
