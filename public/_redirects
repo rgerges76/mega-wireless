@@ -24,4 +24,8 @@
 /data-request/  /data-request.html  200
 /unsubscribe  /unsubscribe.html  200
 /unsubscribe/  /unsubscribe.html  200
+/track  /track.html  200
+/track/  /track.html  200
+/repairs  /repairs.html  200
+/repairs/  /repairs.html  200
 /*          /index.html          200
