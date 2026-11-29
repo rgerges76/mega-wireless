@@ -14,14 +14,4 @@
 /win          /contest.html?utm_source=flyer&utm_medium=print&utm_campaign=contest_nov26   302
 /window       /?utm_source=window_poster&utm_medium=print&utm_campaign=launch_nov26   302
 /scan         /?utm_source=counter_qr&utm_medium=print&utm_campaign=launch_nov26   302
-/terms  /terms.html  200
-/terms/  /terms.html  200
-/returns  /returns.html  200
-/returns/  /returns.html  200
-/cookies  /cookies.html  200
-/cookies/  /cookies.html  200
-/data-request  /data-request.html  200
-/data-request/  /data-request.html  200
-/unsubscribe  /unsubscribe.html  200
-/unsubscribe/  /unsubscribe.html  200
 /*          /index.html          200
