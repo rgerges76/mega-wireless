@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Your Data | Mega Wireless</title>
+<meta name="description" content="Request a copy, correction or deletion of your information held by Mega Wireless.">
+<link rel="canonical" href="https://megawirelessusa.com/data-request.html">
+<style>body{margin:0;background:#0a0f2e;color:#eef4ff;font:16px/1.7 Arial,sans-serif}.wrap{max-width:820px;margin:auto;padding:40px 20px}a{color:#00e5ff}h1,h2{line-height:1.2}.card{background:#141a4a;border:1px solid #3d4bb0;border-radius:16px;padding:24px}.muted{color:#b9c4ee}</style><style>form{display:grid;gap:14px;margin-top:18px}label{display:grid;gap:6px;font-weight:600}input,textarea{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #6b78d6;background:#0a0f2e;color:#eef4ff}input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}fieldset{border:1px solid #3d4bb0;border-radius:12px;padding:12px 16px}fieldset label{display:flex;gap:10px;align-items:center;font-weight:400;min-height:40px}fieldset input{width:20px;height:20px}button[type=submit]{justify-self:start;min-height:46px;padding:12px 22px;border:0;border-radius:999px;background:#00e5ff;color:#0a0f2e;font:700 16px/1 Arial,sans-serif;cursor:pointer}.ok{background:#0f3b2e;border:1px solid #2bd49a;border-radius:12px;padding:12px 16px}</style>
+</head>
+<body><main class="wrap"><p><a href="/">← Mega Wireless</a></p><article class="card">
+<h1>Your Data</h1><p class="muted">Last updated: November 28, 2026</p>
+
+<p>Ask us for a copy of the information we hold about you, to correct it, or to delete it. We will contact you to confirm it is you before we act, and tell you if we must keep anything by law (for example sales records).</p>
+<p class="ok" id="sent" role="status" hidden></p>
+<form name="data-request" method="POST" action="/data-request.html?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="data-request">
+<p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+<fieldset><legend>What would you like?</legend>
+<label><input type="radio" name="request" value="Delete my data" required> Delete my data</label>
+<label><input type="radio" name="request" value="Send me a copy"> Send me a copy</label>
+<label><input type="radio" name="request" value="Correct my data"> Correct my data</label></fieldset>
+<label>Name <input name="name" required autocomplete="name"></label>
+<label>Phone number we have for you <input name="phone" inputmode="tel" autocomplete="tel"></label>
+<label>Email (optional) <input name="email" type="email" autocomplete="email"></label>
+<label>Details (optional) <textarea name="details" rows="3"></textarea></label>
+<p class="muted">Never send passwords, passcodes or card numbers in this form. You can also call (615) 678-5849 or email megawireless4717@gmail.com.</p>
+<button type="submit">Send my request</button>
+</form><script>if(new URLSearchParams(location.search).has('sent')){var m=document.getElementById('sent');m.hidden=false;m.textContent="Request received. We will contact you to confirm it is you, then act on it.";}</script>
+</article><nav class="mw-legal" style="border-top-color:#3d4bb0" aria-label="Legal"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="/returns.html">Returns &amp; warranty</a><a href="/cookies.html">Cookie policy</a><a href="/sms-terms.html">SMS terms</a><a href="/data-request.html">Your data</a><a href="/unsubscribe.html">Unsubscribe</a><button type="button" data-consent-open>Cookie settings</button><span>Mega Wireless · 4717 B Nolensville Pike, Suite B, Nashville, TN 37211 · <a href="tel:+16156785849">(615) 678-5849</a> · <a href="mailto:megawireless4717@gmail.com">megawireless4717@gmail.com</a></span></nav></main><script src="/consent.js" defer></script></body></html>
