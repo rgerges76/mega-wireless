@@ -1,4 +1,4 @@
-const CACHE='mega-wireless-v7-analytics';
+const CACHE='mega-wireless-v8-redesign';
 const CORE=['/offline.html','/manifest.webmanifest','/privacy.html'];
 const FRESH=new Set(['/phones.json','/repairs.json','/offers.json','/assets/analytics.js','/assets/growth.js','/assets/growth.css']);
 
