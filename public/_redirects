@@ -27,5 +27,7 @@
 /track  /track.html  200
 /track/  /track.html  200
 /repairs  /repairs.html  200
+/dashboard  /dashboard.html  200
+/dashboard/  /dashboard.html  200
 /repairs/  /repairs.html  200
 /*          /index.html          200
