@@ -53,7 +53,7 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
     </div>
     <span class="sp"></span>
     <span id="demoBadge" class="demo hidden">DEMO MODE: nothing is saved</span>
-    <a class="btn gray" href="/pos.html">POS</a>
+    <a class="btn gray" href="/dashboard.html">Dashboard</a> <a class="btn gray" href="/pos.html">POS</a>
     <button class="btn gray" id="signOutBtn">Sign out</button>
   </div>
 
@@ -198,7 +198,7 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
   }
 
   // ---------- login ----------
-  async function start() { if (await db.session()) { $('loginModal').classList.remove('open'); } else $('loginModal').classList.add('open'); }
+  async function start() { if (await db.session()) { $('loginModal').classList.remove('open'); if (location.hash === '#tickets') show('list'); } else $('loginModal').classList.add('open'); }
   $('loginBtn').onclick = async () => { $('loginMsg').textContent = 'Signing in...'; const err = await db.signIn($('email').value.trim(), $('password').value); if (err) $('loginMsg').textContent = err; else { $('loginModal').classList.remove('open'); $('loginMsg').textContent = ''; } };
   $('signOutBtn').onclick = () => db.signOut();
 
