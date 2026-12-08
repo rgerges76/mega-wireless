@@ -165,6 +165,7 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
       insert: async (t) => { const r = { ...t, id: crypto.randomUUID(), ticket_number: ++n, tracking_code: code(), status: 'received', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }; rows.unshift(r); return r; },
       list: async () => rows.slice(),
       update: async (id, patch) => { const r = rows.find((x) => x.id === id); Object.assign(r, patch, { updated_at: new Date().toISOString() }); return r; },
+      sendText: async (id, kind) => ({ ok: true, demo: true, to: fmtPhone(rows.find((x) => x.id === id)?.customer_phone) }),
     };
   } else {
     const sb = supabase.createClient(MW_CONFIG.SUPABASE_URL, MW_CONFIG.SUPABASE_ANON_KEY);
@@ -188,6 +189,11 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
         const { data, error } = await q; if (error) throw error; return data;
       },
       update: async (id, patch) => { const { data, error } = await sb.from('repair_tickets').update(patch).eq('id', id).select().single(); if (error) throw error; return data; },
+      sendText: async (id, kind, force) => {
+        const token = (await sb.auth.getSession()).data?.session?.access_token;
+        const r = await fetch('/api/repair-sms', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify({ ticket_id: id, kind, force: !!force }) });
+        const j = await r.json().catch(() => ({})); return { status: r.status, ...j };
+      },
     };
   }
 
@@ -298,8 +304,8 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
       <div><span class="pill ${t.status}">${STATUS[t.status]}</span>
         <select data-act="status" aria-label="Change status of ticket ${t.ticket_number}" style="margin-top:6px">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${k === t.status ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="acts">
-        ${t.status === 'ready' && t.sms_consent ? `<a class="btn green" data-act="textReady" href="${smsReady(t)}">Text: ready</a>` : ''}
-        ${t.status === 'completed' && t.sms_consent && !t.review_requested_at ? `<a class="btn gold" data-act="review" href="${smsReview(t)}">Ask for review</a>` : ''}
+        ${t.status === 'ready' && t.sms_consent ? `<button class="btn green" data-act="autoReady">${texted[t.id + ':ready'] ? '&#10003; Texted &middot; send again' : 'Send "ready" text'}</button><a class="btn gray" data-act="textReady" href="${smsReady(t)}" title="Open Messages on this device instead">Manual</a>` : ''}
+        ${t.status === 'completed' && t.sms_consent && !t.review_requested_at ? `<button class="btn gold" data-act="autoReview">Ask for review</button><a class="btn gray" data-act="review" href="${smsReview(t)}" title="Open Messages on this device instead">Manual</a>` : ''}
         <button class="btn gray" data-act="print">Reprint</button>
       </div></article>`).join('') : '<p class="meta">No tickets here.</p>';
   }
@@ -308,15 +314,46 @@ input,select,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px 
   $('tickets').addEventListener('change', async (e) => {
     if (e.target.dataset.act !== 'status') return;
     const id = e.target.closest('.t').dataset.id;
-    try { const r = await db.update(id, { status: e.target.value }); Object.assign(all.find((x) => x.id === id), r); render(); }
+    try {
+      const r = await db.update(id, { status: e.target.value }); const t = all.find((x) => x.id === id); Object.assign(t, r); render();
+      if (r.status === 'ready') {
+        if (t.sms_consent) sendText(t, 'ready', false, true);
+        else $('listMsg').textContent = 'Marked ready. Customer did not agree to texts - please call ' + fmtPhone(t.customer_phone) + '.';
+      }
+    }
     catch (err) { $('listMsg').textContent = 'Not updated: ' + (err.message || err); }
   });
   $('tickets').addEventListener('click', async (e) => {
     const el = e.target.closest('[data-act]'); if (!el) return;
     const t = all.find((x) => x.id === el.closest('.t').dataset.id);
     if (el.dataset.act === 'print') printTicket(t);
+    if (el.dataset.act === 'autoReady') sendText(t, 'ready', !!texted[t.id + ':ready']);
+    if (el.dataset.act === 'autoReview') sendText(t, 'review', false);
     if (el.dataset.act === 'review') { try { Object.assign(t, await db.update(t.id, { review_requested_at: new Date().toISOString() })); setTimeout(render, 500); } catch {} }
   });
+  // ---------- automatic texts from the store's Android phone ----------
+  const texted = {};
+  async function sendText(t, kind, force, auto) {
+    const label = kind === 'ready' ? '"ready" text' : 'review request';
+    $('listMsg').textContent = 'Sending ' + label + ' to ' + fmtPhone(t.customer_phone) + '...';
+    let r;
+    try { r = await db.sendText(t.id, kind, force); } catch (e) { r = { error: 'Network error' }; }
+    if (r && r.ok) {
+      texted[t.id + ':' + kind] = Date.now();
+      $('listMsg').textContent = '\u2713 Text sent to ' + (r.to || fmtPhone(t.customer_phone)) + (r.demo ? ' (demo - nothing really sent)' : ' from the store phone.');
+      if (kind === 'review') { try { Object.assign(t, await db.update(t.id, { review_requested_at: new Date().toISOString() })); } catch {} }
+      render(); return;
+    }
+    if (r && r.error === 'already_sent') {
+      texted[t.id + ':' + kind] = Date.parse(r.sentAt) || Date.now(); render();
+      if (auto) { $('listMsg').textContent = 'Already texted this customer at ' + new Date(r.sentAt).toLocaleTimeString() + '.'; return; }
+      if (confirm('This customer was already texted at ' + new Date(r.sentAt).toLocaleString() + '. Send again?')) return sendText(t, kind, true);
+      $('listMsg').textContent = ''; return;
+    }
+    if (r && r.error === 'not_configured') { $('listMsg').textContent = 'Automatic texts are not set up yet - use the "Manual" button.'; return; }
+    $('listMsg').textContent = 'Text NOT sent: ' + ((r && (r.error || r.message)) || 'unknown error') + ' - use the "Manual" button.';
+  }
+
   $('search').addEventListener('input', render);
   $('statusFilter').addEventListener('change', loadList);
   $('refreshBtn').addEventListener('click', loadList);
