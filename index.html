@@ -220,11 +220,11 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <script>
-// Switch the chat to the page language when the visitor changes language.
+// The chat language is picked when the page loads. tawk.to's live widget switch breaks the chat,
+// so when the visitor picks another language we reload the page in that language.
 document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){
-var MW_CHAT={en:'1k9jfcrmt',es:'1k9jh2lmj',ar:'1k9jh7g2n'};var l=b.dataset.lang;
-if(!MW_CHAT[l]||!window.Tawk_API||Tawk_API.mwLang===l||typeof Tawk_API.switchWidget!=='function')return;
-Tawk_API.mwLang=l;try{Tawk_API.switchWidget({propertyId:'6b1c680b80bd0743eb526b6f',widgetId:MW_CHAT[l]},function(){});}catch(e){}
+var l=b.dataset.lang;if(!window.Tawk_API||!Tawk_API.mwLang||Tawk_API.mwLang===l)return;
+var u=new URL(location.href);u.searchParams.set('lang',l);location.replace(u.toString());
 });});
 </script>
 <!--End of Tawk.to Script-->
