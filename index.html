@@ -212,11 +212,20 @@ Tawk_API.customStyle={visibility:{mobile:{position:'br',xOffset:12,yOffset:84},d
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
-s1.src='https://embed.tawk.to/6b1c680b80bd0743eb526b6f/1k9jfcrmt';
+var MW_CHAT={en:'1k9jfcrmt',es:'1k9jh2lmj',ar:'1k9jh7g2n'};var mwL=(typeof lang!=='undefined'&&MW_CHAT[lang])?lang:'en';Tawk_API.mwLang=mwL;
+s1.src='https://embed.tawk.to/6b1c680b80bd0743eb526b6f/'+MW_CHAT[mwL];
 s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
+</script>
+<script>
+// Switch the chat to the page language when the visitor changes language.
+document.querySelectorAll('.lang-btn').forEach(function(b){b.addEventListener('click',function(){
+var MW_CHAT={en:'1k9jfcrmt',es:'1k9jh2lmj',ar:'1k9jh7g2n'};var l=b.dataset.lang;
+if(!MW_CHAT[l]||!window.Tawk_API||Tawk_API.mwLang===l||typeof Tawk_API.switchWidget!=='function')return;
+Tawk_API.mwLang=l;try{Tawk_API.switchWidget({propertyId:'6b1c680b80bd0743eb526b6f',widgetId:MW_CHAT[l]},function(){});}catch(e){}
+});});
 </script>
 <!--End of Tawk.to Script-->
 </body></html>
