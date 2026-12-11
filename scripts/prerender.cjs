@@ -2,6 +2,7 @@
 // Prerenders data-driven content into static HTML so Google (and visitors
 // without JS) see real prices and phone listings.
 //  - Homepage repair prices  <- public/repairs.json  (between <!--PRICES--> markers)
+//  - Homepage "Phones available now" <- public/phones.json (between <!--PHONESNOW--> markers)
 //  - /phones/ listings + "from $X" price hook <- public/phones.json
 // Usage: node scripts/prerender.cjs [dir]   (default: dist)
 const fs = require('fs');
@@ -25,6 +26,22 @@ function pricesHtml() {
     '</div>';
 }
 
+
+// Homepage "Phones available now": up to 6 phones marked available / in stock, highest price first.
+function phonesNowHtml() {
+  const phones = (readJson('phones.json').phones || []).filter((p) => p.active !== false && /available|in stock/i.test(p.availability || '') && !/sold/i.test(p.availability || ''));
+  phones.sort((a, b) => (money(b.price) || 0) - (money(a.price) || 0));
+  const cards = phones.slice(0, 6).map((p) => {
+    const name = esc(p.name || 'Phone');
+    const n = money(p.price);
+    const price = n === null ? 'Call for price' : '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const img = p.image ? `<img src="${esc(p.image)}" alt="${name} for sale at Mega Wireless Nashville" loading="lazy" width="200" height="200">` : '<div class="pn-noimg" aria-hidden="true">📱</div>';
+    const ask = encodeURIComponent(`Hi Mega Wireless, is the ${p.name} ${p.specs || ''} still available?`.replace(/\s+/g, ' '));
+    return `<article class="pn-card"><span class="pn-gift" data-i="pnGift">🎁 Free case + screen protector</span><div class="pn-img">${img}</div><h3>${name}</h3><p class="pn-specs">${esc(p.specs)}</p><p class="pn-price">${price}</p><a class="cta2 pn-ask" href="sms:+16156785849?body=${ask}" data-i="pnAsk">💬 Ask about it</a></article>`;
+  }).join('');
+  return `<div class="pn-grid">${cards || '<p class="pnote" data-i="pnEmpty">Call (615) 678-5849 for the phones in stock today.</p>'}</div>`;
+}
+
 function patch(file, fn) {
   if (!fs.existsSync(file)) { console.warn('prerender: missing', file); return; }
   const before = fs.readFileSync(file, 'utf8');
@@ -34,7 +51,8 @@ function patch(file, fn) {
 
 // Homepage prices
 patch(path.join(outDir, 'index.html'), (h) =>
-  h.replace(/<!--PRICES-->[\s\S]*?<!--\/PRICES-->/, `<!--PRICES-->${pricesHtml()}<!--/PRICES-->`));
+  h.replace(/<!--PRICES-->[\s\S]*?<!--\/PRICES-->/, `<!--PRICES-->${pricesHtml()}<!--/PRICES-->`)
+   .replace(/<!--PHONESNOW-->[\s\S]*?<!--\/PHONESNOW-->/, `<!--PHONESNOW-->${phonesNowHtml()}<!--/PHONESNOW-->`));
 
 // Phones page
 patch(path.join(outDir, 'phones', 'index.html'), (h) => {
